@@ -32,13 +32,14 @@ Thread Depositor = new Thread(new Runnable() {
         Thread w1 = new Thread(Withdrawer);
         Thread w2 = new Thread(Withdrawer);
 
-       // เริ่มทำงาน
+       // สั่งเริ่มทำงาน
         d1.start();
         d2.start();
         w1.start();
         w2.start();
 
         // รอให้ทุกเทรดทำงานจนเสร็จ
+        //join ให้ Thread main หยุดรอจนd,wจะทำงานจบ
         try {
             d1.join();
             d2.join();
@@ -49,7 +50,7 @@ Thread Depositor = new Thread(new Runnable() {
         }
 
         // แสดงยอดเงินสุดท้าย
-        System.out.println("Final balance: " + userAccount.getBalance());
+        System.out.println("Final balance : " + userAccount.getBalance());
 
     }
 
